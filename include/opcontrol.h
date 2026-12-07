@@ -45,8 +45,9 @@ extern void clawtiltRun();
 extern int liftSpeed;
 extern pros::MotorGroup lift;
 extern void liftRun();
-
-
+extern ez::Piston PT;
+extern void ptoggle();
+extern bool pt;
 
 
 #endif

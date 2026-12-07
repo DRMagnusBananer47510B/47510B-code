@@ -1,42 +1,47 @@
 
-#include "EZ-Template/PID.hpp"
 #include "opcontrol.h"
+
+#include "EZ-Template/PID.hpp"
 #include "pros/motors.hpp"
 #include "pros/rtos.hpp"
+
 bool clawflip = false;
 bool clawtilt = false;
 bool claw = false;
+ez::Piston clawer('g');
 ez::Piston clawflipper('d');
 ez::Piston clawtilter('f');
-ez::Piston clawer('g');
-void clawtoggle(){
-    claw = !claw;
-    clawer.set(claw);
+ez::Piston PT('i');
+void clawtoggle() {
+  claw = !claw;
+  clawer.set(claw);
 }
-void clawflipRun(){
-    clawflip = !clawflip;
-    clawflipper.set(clawflip);
+void clawflipRun() {
+  clawflip = !clawflip;
+  clawflipper.set(clawflip);
 }
-void clawtiltRun(){
-    clawtilt = !clawtilt;
-    clawtilter.set(clawtilt);
+void clawtiltRun() {
+  clawtilt = !clawtilt;
+  clawtilter.set(clawtilt);
 }
 int liftSpeed = 600;
-pros::MotorGroup lift({-9,20});
-void liftRun(){
-    while(true){
-        if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)){
-            lift.move(127)
-        }
-        else if(master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)){
-            lift.move(-127)
-        }
-        else{
-            lift.move_voltage(0);
-            lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-        }
-        pros::delay(10);
+pros::MotorGroup lift({-9, 20});
+void liftRun() {
+  while (true) {
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+      lift.move(127);
+    } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+      lift.move(-127);
+    } else {
+      lift.move_voltage(0);
+      lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     }
+    pros::delay(10);
+  }
+}
+void ptoggle() {
+  pt = !pt;
+  PT.set(pt);
 }
 // bool intakeOn = false;
 // bool hoodon = false;
@@ -48,7 +53,7 @@ void liftRun(){
 // int hoodspeed = 600;
 // bool stop = false;
 // ez::Piston stopper('b');
-// void stoptoggle(){ 
+// void stoptoggle(){
 //     stop = !stop;
 //     stopper.set(stop);
 // }
@@ -78,9 +83,9 @@ void liftRun(){
 // int intakeRun(){
 //     while (true){
 //         if(intakeOn){
-            
+
 //             intake.move_velocity(-intakeSpeed);
-            
+
 //             hood.move_velocity(intakeSpeed);
 //         }
 //         else {

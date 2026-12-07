@@ -67,7 +67,7 @@ void initialize() {
   // Initialize chassis and auton selector
   chassis.initialize();
   // auton_selector_initialize();
-  pros::Task intakeTask(intakeRun);
+  //pros::Task intakeTask(intakeRun);
   master.rumble(chassis.drive_imu_calibrated() ? "." : "---");
 }
 
