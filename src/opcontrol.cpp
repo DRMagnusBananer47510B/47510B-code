@@ -8,10 +8,10 @@
 bool clawflip = false;
 bool clawtilt = false;
 bool claw = false;
-ez::Piston clawer('g');
-ez::Piston clawflipper('d');
-ez::Piston clawtilter('f');
-ez::Piston PT('i');
+ez::Piston clawer('h');
+ez::Piston clawflipper('b');
+ez::Piston clawtilter('g');
+ez::Piston PT('a');
 void clawtoggle() {
   claw = !claw;
   clawer.set(claw);
@@ -25,7 +25,7 @@ void clawtiltRun() {
   clawtilter.set(clawtilt);
 }
 int liftSpeed = 600;
-pros::MotorGroup lift({-9, 20});
+pros::MotorGroup lift({-2, 12});
 void liftRun() {
   while (true) {
     if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
